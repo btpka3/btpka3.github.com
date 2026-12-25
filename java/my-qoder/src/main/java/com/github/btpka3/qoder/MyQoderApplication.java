@@ -53,7 +53,7 @@ public class MyQoderApplication {
             }
 
             try (QoderClient client = QoderClient.builder()
-                    .auth(Auth.accessTokenEnv())
+                    .auth(Auth.accessToken(QoderPat.fromEnvironment()))
                     .daemon(daemon.build())
                     .build();
                  QoderQuery query = client.query(request);

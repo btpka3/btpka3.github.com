@@ -7,11 +7,19 @@
 
 ## 运行
 
-在本目录用环境变量 `QODER_PERSONAL_ACCESS_TOKEN` 注入 [Qoder Personal Access Token](https://docs.qoder.com/zh/cli/sdk/authentication)，不要把实际 Token 写入源码或提交到 Git。
+示例按以下顺序读取 [Qoder Personal Access Token](https://docs.qoder.com/zh/cli/sdk/authentication)：
+
+1. `QODER_PERSONAL_ACCESS_TOKEN` 有非空白内容时直接使用，不读取文件。
+2. 否则从 `QODER_PERSONAL_ACCESS_TOKEN_FILE` 指定的文件读取；未指定路径时，读取 `~/.my-qoder-token`。
+
+文件应为 UTF-8 文本，只包含 PAT（末尾可以有换行）。不要把实际 Token 写入源码或提交到 Git。
 
 ```bash
-# 用你的密钥管理器设置 QODER_PERSONAL_ACCESS_TOKEN 后执行：
+# 使用默认的 ~/.my-qoder-token：
 ./gradlew bootRun
+
+# 或指定其他 PAT 文件（不设置 QODER_PERSONAL_ACCESS_TOKEN）：
+QODER_PERSONAL_ACCESS_TOKEN_FILE="$HOME/.config/qoder/pat" ./gradlew bootRun
 ```
 
 示例使用 SDK 的 daemon 模式。支持的平台上，SDK 默认下载并校验其锁定的 `qodercli 1.1.111`。如果要改用支持 SDK daemon 的本机 CLI，可在运行前设置 `QODERCLI_PATH` 为可执行文件的绝对路径。
@@ -29,6 +37,6 @@ Hello, world!
 java -jar build/libs/my-qoder-0.0.1-SNAPSHOT.jar
 ```
 
-`test` 只检查 Spring 配置，不调用模型，不需要 Token；运行 JAR 与 `bootRun` 的认证要求相同。
+`test` 检查 Spring 配置和 PAT 读取逻辑，不调用模型，也不需要真实 Token；运行 JAR 与 `bootRun` 的认证要求相同。
 
 官方文档：[Agent SDK 概述](https://docs.qoder.com/zh/cli/sdk/overview) · [Java API 参考](https://docs.qoder.com/zh/cli/sdk/references-java)
